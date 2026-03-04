@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>DinoEnglish 🦕</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Boogaloo&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Nunito',sans-serif;background:#0a2e20;min-height:100vh;overflow-x:hidden;color:#fff}
+.screen{display:none;min-height:100vh;flex-direction:column;align-items:center}
+.screen.active{display:flex}
+#s-splash{background:linear-gradient(160deg,#0a2e20,#1a6b50 70%,#2d9375);justify-content:center;padding:40px 24px}
+.logo{font-family:'Boogaloo',cursive;font-size:56px;color:#f9c74f;text-shadow:3px 3px 0 #c9a227;text-align:center}
+.logo-sub{font-size:13px;color:#a8e6cf;letter-spacing:3px;text-transform:uppercase;margin-bottom:32px;text-align:center}
+.dino-big{font-size:110px;text-align:center;display:block;margin:0 auto 32px}
+.btn-primary{background:#f9c74f;color:#1b4332;border:none;border-radius:50px;padding:16px 48px;font-size:22px;font-family:'Boogaloo',cursive;cursor:pointer;box-shadow:0 6px 0 #c9a227;width:100%;max-width:340px;margin:8px 0;transition:transform .1s}
+.btn-primary:active{transform:translateY(3px);box-shadow:0 3px 0 #c9a227}
+.btn-secondary{background:rgba(255,255,255,.12);color:#fff;border:3px solid rgba(255,255,255,.3);border-radius:50px;padding:14px 48px;font-size:20px;font-family:'Boogaloo',cursive;cursor:pointer;width:100%;max-width:340px;margin:8px 0}
+#s-auth{background:linear-gradient(160deg,#0a2e20,#1a6b50);padding:40px 24px;justify-content:center}
+.auth-box{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.15);border-radius:24px;padding:32px 24px;width:100%;max-width:380px}
+.auth-title{font-family:'Boogaloo',cursive;font-size:28px;color:#f9c74f;margin-bottom:24px;text-align:center}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;color:#a8e6cf;font-weight:700;margin-bottom:6px;letter-spacing:1px;text-transform:uppercase}
+.field input{width:100%;background:rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 16px;color:#fff;font-size:16px;outline:none}
+.field input:focus{border-color:#f9c74f}
+.auth-err{color:#ff8fa3;font-size:13px;text-align:center;margin-top:12px;min-height:20px}
+.auth-switch{color:#a8e6cf;font-size:13px;text-align:center;margin-top:16px;cursor:pointer}
+#s-profiles{background:linear-gradient(160deg,#0a2e20,#1a6b50);padding:28px 20px}
+.top-bar{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:420px;margin-bottom:28px}
+.screen-title{font-family:'Boogaloo',cursive;font-size:28px;color:#f9c74f}
+.icon-btn{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);border-radius:50%;width:40px;height:40px;color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.profiles-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:420px}
+.profile-card{background:rgba(255,255,255,.1);border:3px solid rgba(255,255,255,.2);border-radius:20px;padding:20px 12px;text-align:center;cursor:pointer;transition:all .2s}
+.profile-card:active{transform:scale(.96)}
+.profile-card.add-card{border-style:dashed;border-color:rgba(255,255,255,.25)}
+.profile-avatar{font-size:44px;display:block;margin-bottom:8px}
+.profile-name{font-family:'Boogaloo',cursive;font-size:18px;color:#f9c74f}
+.profile-age{font-size:12px;color:#a8e6cf;margin-top:2px}
+.profile-stars{font-size:12px;color:#a8e6cf;margin-top:4px}
+#s-newprofile{background:linear-gradient(160deg,#0a2e20,#1a6b50);padding:28px 20px;justify-content:center}
+.np-box{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.15);border-radius:24px;padding:28px 20px;width:100%;max-width:380px}
+.avatars-grid{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 20px;justify-content:center}
+.av-opt{font-size:36px;width:56px;height:56px;border-radius:16px;border:3px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08)}
+.av-opt.selected{border-color:#f9c74f;background:rgba(249,199,79,.15)}
+#s-home{background:linear-gradient(160deg,#0a2e20,#1a6b50 70%,#2d9375);padding:20px 20px 40px}
+.home-head{width:100%;max-width:440px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.profile-chip{display:flex;align-items:center;gap:8px}
+.chip-av{font-size:28px}
+.chip-name{font-family:'Boogaloo',cursive;font-size:20px;color:#f9c74f}
+.chip-stars{font-size:12px;color:#a8e6cf}
+.bubble-dino{display:flex;flex-direction:column;align-items:center;margin:8px 0 16px}
+.bubble{background:#fff;border:3px solid #2d6a4f;border-radius:18px;padding:10px 16px;font-size:14px;font-weight:700;color:#1b4332;text-align:center;max-width:240px;margin-bottom:10px;box-shadow:3px 3px 0 #2d6a4f}
+.dino-md{font-size:72px;display:inline-block}
+.topics-title{font-size:12px;color:#a8e6cf;font-weight:700;letter-spacing:2px;text-transform:uppercase;width:100%;max-width:440px;margin-bottom:10px}
+.topics-grid{display:flex;flex-direction:column;gap:12px;width:100%;max-width:440px}
+.topic-row{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18);border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .2s}
+.topic-row:active{transform:scale(.98)}
+.t-icon{font-size:32px;flex-shrink:0}
+.t-info{flex:1}
+.t-name{font-family:'Boogaloo',cursive;font-size:18px;color:#f9c74f}
+.t-level{font-size:11px;color:#a8e6cf;margin-top:2px}
+.t-stars{display:flex;gap:3px;font-size:16px}
+.star-off{filter:grayscale(1) opacity(.3)}
+#s-pick{background:linear-gradient(160deg,#0a2e20,#1a6b50);padding:28px 20px}
+.pick-title{font-family:'Boogaloo',cursive;font-size:26px;color:#f9c74f;margin-bottom:6px;text-align:center}
+.pick-grid{display:flex;flex-direction:column;gap:12px;width:100%;max-width:420px}
+.pick-btn{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18);border-radius:18px;padding:16px 20px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:all .2s}
+.pick-btn:active{transform:scale(.97)}
+.pick-btn.unavailable{opacity:.35;cursor:not-allowed}
+.pick-icon{font-size:36px;flex-shrink:0}
+.pick-name{font-family:'Boogaloo',cursive;font-size:20px;color:#f9c74f}
+.pick-desc{font-size:12px;color:#a8e6cf;margin-top:2px}
+.back-link{color:#a8e6cf;font-size:14px;cursor:pointer;margin-top:20px;text-align:center}
+#s-ex{background:linear-gradient(160deg,#0a2e20,#1a6b50);padding:20px 20px 40px}
+.ex-head{width:100%;max-width:440px;display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.prog-wrap{flex:1;height:8px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;background:#f9c74f;border-radius:999px;transition:width .4s}
+.ex-level{font-size:11px;color:#a8e6cf;flex-shrink:0}
+.ex-bubble{display:flex;flex-direction:column;align-items:center;margin-bottom:16px}
+.ex-content{width:100%;max-width:440px}
+.card{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18);border-radius:20px;padding:20px;margin-bottom:16px}
+.card-label{font-size:11px;color:#a8e6cf;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.card-text{font-family:'Boogaloo',cursive;font-size:24px;color:#fff;line-height:1.3}
+.card-emoji{font-size:48px;display:block;margin-bottom:8px}
+.opts{display:flex;flex-direction:column;gap:10px;width:100%;max-width:440px}
+.opt{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);border-radius:14px;padding:14px 18px;font-family:'Boogaloo',cursive;font-size:20px;color:#fff;cursor:pointer;text-align:left;transition:all .2s}
+.opt.correct{background:#1e6b4a;border-color:#a8e6cf}
+.opt.wrong{background:#7c1a2a;border-color:#ff8fa3}
+.opt.dim{opacity:.35}
+.opt[disabled]{cursor:default}
+.word-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip-word{background:rgba(249,199,79,.15);border:2px solid #f9c74f;border-radius:10px;padding:8px 14px;font-family:'Boogaloo',cursive;font-size:18px;color:#f9c74f;cursor:pointer}
+.answer-slots{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;background:rgba(0,0,0,.2);border-radius:12px;padding:10px;margin-bottom:16px;border:2px dashed rgba(255,255,255,.15)}
+.slot-word{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.2);border-radius:10px;padding:8px 14px;font-family:'Boogaloo',cursive;font-size:18px;color:#fff;cursor:pointer}
+.check-btn{background:#f9c74f;color:#1b4332;border:none;border-radius:50px;padding:14px;font-size:20px;font-family:'Boogaloo',cursive;cursor:pointer;width:100%;max-width:440px;box-shadow:0 4px 0 #c9a227}
+.story-text{font-size:16px;color:#e0f7ef;line-height:1.8;margin-bottom:8px}
+.q-num{font-size:12px;color:rgba(255,255,255,.4);font-weight:700;text-align:center;margin-top:12px}
+#s-result{background:linear-gradient(160deg,#0a2e20,#1a6b50);justify-content:center;padding:40px 24px;text-align:center}
+.res-title{font-family:'Boogaloo',cursive;font-size:40px;color:#f9c74f;margin-bottom:8px}
+.res-dino{font-size:100px;display:block;margin:12px 0}
+.res-stars{display:flex;gap:12px;justify-content:center;font-size:48px;margin:16px 0}
+.res-score{background:rgba(255,255,255,.1);border-radius:14px;padding:12px 32px;font-size:22px;font-weight:700;color:#a8e6cf;margin-bottom:12px;display:inline-block}
+.res-msg{font-size:14px;color:#a8e6cf;margin-bottom:28px}
+#overlay{position:fixed;inset:0;background:rgba(10,46,32,.85);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:999}
+.spinner{width:48px;height:48px;border:4px solid rgba(255,255,255,.1);border-top-color:#f9c74f;border-radius:50%;animation:spin .8s linear infinite;margin-bottom:16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-txt{font-family:'Boogaloo',cursive;font-size:22px;color:#f9c74f}
+</style>
+</head>
+<body>
+
+<div id="overlay" style="display:none">
+  <div class="spinner"></div>
+  <div class="loading-txt" id="overlay-txt">Loading...</div>
+</div>
+
+<div id="s-splash" class="screen active">
+  <div class="logo-sub">Learn English with</div>
+  <div class="logo">DinoEnglish</div>
+  <span class="dino-big">🦕</span>
+  <button class="btn-primary" onclick="showAuth('login')">Sign In</button>
+  <button class="btn-secondary" onclick="showAuth('register')">Create Account</button>
+</div>
+
+<div id="s-auth" class="screen">
+  <div class="auth-box">
+    <div class="auth-title" id="auth-title">Sign In</div>
+    <div class="field"><label>Email</label><input id="auth-email" type="email" placeholder="your@email.com" autocomplete="email"></div>
+    <div class="field"><label>Password</label><input id="auth-pass" type="password" placeholder="password" autocomplete="current-password"></div>
+    <button class="btn-primary" onclick="doAuth()">Continue</button>
+    <div class="auth-err" id="auth-err"></div>
+    <div class="auth-switch" id="auth-switch" onclick="toggleAuth()">Don't have an account? Register</div>
+  </div>
+</div>
+
+<div id="s-profiles" class="screen">
+  <div class="top-bar">
+    <div class="screen-title">Who's learning?</div>
+    <button class="icon-btn" onclick="doLogout()">🚪</button>
+  </div>
+  <div class="profiles-grid" id="profiles-grid"></div>
+</div>
+
+<div id="s-newprofile" class="screen">
+  <div class="np-box">
+    <div class="auth-title">New Learner</div>
+    <div class="field"><label>Name</label><input id="np-name" type="text" placeholder="e.g. Emma"></div>
+    <div class="field"><label>Age</label><input id="np-age" type="number" min="4" max="20" placeholder="e.g. 8"></div>
+    <div class="field"><label>Choose an avatar</label><div class="avatars-grid" id="av-grid"></div></div>
+    <button class="btn-primary" onclick="saveProfile()">Create Profile</button>
+    <div class="auth-err" id="np-err"></div>
+    <div class="auth-switch" onclick="show('s-profiles')">← Back</div>
+  </div>
+</div>
+
+<div id="s-home" class="screen">
+  <div class="home-head">
+    <div class="profile-chip">
+      <span class="chip-av" id="h-av">🦕</span>
+      <div><div class="chip-name" id="h-name">Name</div><div class="chip-stars" id="h-stars">⭐ 0 stars</div></div>
+    </div>
+    <button class="icon-btn" onclick="show('s-profiles')">👥</button>
+  </div>
+  <div class="bubble-dino">
+    <div class="bubble" id="h-bubble">Let's learn English!</div>
+    <span class="dino-md">🦕</span>
+  </div>
+  <div class="topics-title">Choose a topic</div>
+  <div class="topics-grid" id="topics-grid"></div>
+</div>
+
+<div id="s-pick" class="screen">
+  <div style="width:100%;max-width:420px">
+    <div class="pick-title" id="pick-title">Topic</div>
+    <div class="pick-grid" id="pick-grid"></div>
+    <div class="back-link" onclick="show('s-home')">← Back to topics</div>
+  </div>
+</div>
+
+<div id="s-ex" class="screen">
+  <div class="ex-head">
+    <button class="icon-btn" onclick="show('s-home')" style="flex-shrink:0">✕</button>
+    <div class="prog-wrap"><div class="prog-fill" id="ex-prog" style="width:0%"></div></div>
+    <div class="ex-level" id="ex-lv">Lv 1</div>
+  </div>
+  <div class="ex-bubble">
+    <div class="bubble" id="ex-bubble">Ready?</div>
+    <span class="dino-md" id="ex-dino">🦕</span>
+  </div>
+  <div class="ex-content" id="ex-content"></div>
+  <div class="q-num" id="q-num">1 / 5</div>
+</div>
+
+<div id="s-result" class="screen">
+  <div class="res-title" id="res-title">Well done!</div>
+  <span class="res-dino" id="res-dino">🦕</span>
+  <div class="res-stars" id="res-stars"></div>
+  <div class="res-score" id="res-score">5 / 5</div>
+  <div class="res-msg" id="res-msg"></div>
+  <button class="btn-primary" onclick="show('s-home')">Back to Topics</button>
+  <button class="btn-secondary" style="margin-top:8px" onclick="replayExercise()">Try Again</button>
+</div>
+
+<script>
+var SB='https://qgbhcmebrpkvtwfcvzxp.supabase.co';
+var KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFnYmhjbWVicnBrdnR3ZmN2enhwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI1MjkxMDAsImV4cCI6MjA4ODEwNTEwMH0.SE-5DgNkb-Oek-6sBszac7KZxk1YJUHLmrPlRPNjeB4';
+var FNURL='https://qgbhcmebrpkvtwfcvzxp.supabase.co/functions/v1/dino-english-app';
+var AVATARS=['🦕','🦖','🐉','🦄','🐬','🦋','🐻','🐼','🦁','🐯','🦊','🐨'];
+var TOPICS=[
+  {id:'colours',label:'Colours',emoji:'🎨',minAge:4},
+  {id:'numbers',label:'Numbers',emoji:'🔢',minAge:4},
+  {id:'animals',label:'Animals',emoji:'🐾',minAge:4},
+  {id:'food',label:'Food and Drink',emoji:'🍎',minAge:4},
+  {id:'family',label:'Family',emoji:'👨',minAge:5},
+  {id:'body',label:'Body Parts',emoji:'🦴',minAge:5},
+  {id:'weather',label:'Weather',emoji:'🌤',minAge:6},
+  {id:'school',label:'School',emoji:'📚',minAge:6},
+  {id:'emotions',label:'Emotions',emoji:'😊',minAge:6},
+  {id:'sports',label:'Sports',emoji:'⚽',minAge:7},
+  {id:'nature',label:'Nature',emoji:'🌿',minAge:7},
+  {id:'time',label:'Time and Days',emoji:'🕐',minAge:7},
+  {id:'grammar',label:'Grammar',emoji:'📝',minAge:9},
+  {id:'idioms',label:'British Idioms',emoji:'🇬🇧',minAge:12}
+];
+var EX_TYPES=[
+  {id:'vocabulary',label:'Vocabulary Quiz',icon:'🧩',desc:'Match words to meanings'},
+  {id:'fill_blank',label:'Fill in the Blank',icon:'✏️',desc:'Complete the sentence'},
+  {id:'word_order',label:'Word Order',icon:'🔀',desc:'Build the sentence'},
+  {id:'story',label:'Story Time',icon:'📖',desc:'Read and answer questions'},
+  {id:'listening',label:'Listening',icon:'👂',desc:'Hear and choose'}
+];
+var state={family:null,profile:null,topic:null,exType:null,questions:[],qi:0,score:0,answered:false,level:1,wordSlots:[],wordBank:[],storyText:''};
+
+function api(p,o){
+  o=o||{};
+  return fetch(SB+p,Object.assign({},o,{headers:Object.assign({apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},o.headers||{})})).then(function(r){return r.json();});
+}
+function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+function loading(on,txt){var o=document.getElementById('overlay');o.style.display=on?'flex':'none';if(txt)document.getElementById('overlay-txt').textContent=txt;}
+
+var authMode='login';
+function showAuth(m){authMode=m;document.getElementById('auth-title').textContent=m==='login'?'Sign In':'Create Account';document.getElementById('auth-switch').textContent=m==='login'?"Don't have an account? Register":"Already have an account? Sign in";document.getElementById('auth-err').textContent='';show('s-auth');}
+function toggleAuth(){showAuth(authMode==='login'?'register':'login');}
+
+async function doAuth(){
+  var email=document.getElementById('auth-email').value.trim();
+  var pass=document.getElementById('auth-pass').value;
+  var err=document.getElementById('auth-err');
+  err.textContent='';
+  if(!email||!pass){err.textContent='Please fill all fields';return;}
+  loading(true,'Please wait...');
+  var hash=btoa(unescape(encodeURIComponent(pass+email)));
+  try{
+    if(authMode==='register'){
+      var ex=await api('/rest/v1/families?email=eq.'+encodeURIComponent(email));
+      if(ex.length>0){loading(false);err.textContent='Email already registered';return;}
+      var res=await api('/rest/v1/families',{method:'POST',headers:{'Prefer':'return=representation'},body:JSON.stringify({email:email,password_hash:hash})});
+      state.family=res[0];
+    }else{
+      var res=await api('/rest/v1/families?email=eq.'+encodeURIComponent(email)+'&password_hash=eq.'+encodeURIComponent(hash));
+      if(!res.length){loading(false);err.textContent='Wrong email or password';return;}
+      state.family=res[0];
+    }
+    localStorage.setItem('de_fam',JSON.stringify(state.family));
+    loading(false);
+    loadProfiles();
+  }catch(e){loading(false);err.textContent='Connection error, try again.';}
+}
+
+function doLogout(){state.family=null;state.profile=null;localStorage.removeItem('de_fam');show('s-splash');}
+
+async function loadProfiles(){
+  var rows=await api('/rest/v1/profiles?family_id=eq.'+state.family.id+'&order=created_at');
+  var grid=document.getElementById('profiles-grid');
+  grid.innerHTML='';
+  for(var i=0;i<rows.length;i++){
+    var p=rows[i];
+    var prog=await api('/rest/v1/profile_progress?profile_id=eq.'+p.id);
+    var tot=prog.reduce(function(a,b){return a+(b.correct||0);},0);
+    var card=document.createElement('div');
+    card.className='profile-card';
+    card.innerHTML='<span class="profile-avatar">'+(p.avatar||'🦕')+'</span><div class="profile-name">'+p.name+'</div><div class="profile-age">Age '+p.age+'</div><div class="profile-stars">⭐ '+tot+' stars</div>';
+    (function(prof){card.onclick=function(){selectProfile(prof);};})(p);
+    grid.appendChild(card);
+  }
+  var add=document.createElement('div');
+  add.className='profile-card add-card';
+  add.innerHTML='<span class="profile-avatar">➕</span><div class="profile-name">Add</div>';
+  add.onclick=function(){showNewProfile();};
+  grid.appendChild(add);
+  show('s-profiles');
+}
+
+function showNewProfile(){
+  document.getElementById('np-name').value='';
+  document.getElementById('np-age').value='';
+  document.getElementById('np-err').textContent='';
+  var ag=document.getElementById('av-grid');
+  ag.innerHTML='';
+  AVATARS.forEach(function(av,i){
+    var d=document.createElement('div');
+    d.className='av-opt'+(i===0?' selected':'');
+    d.textContent=av;
+    d.onclick=function(){document.querySelectorAll('.av-opt').forEach(function(x){x.classList.remove('selected');});d.classList.add('selected');};
+    ag.appendChild(d);
+  });
+  show('s-newprofile');
+}
+
+async function saveProfile(){
+  var name=document.getElementById('np-name').value.trim();
+  var age=parseInt(document.getElementById('np-age').value);
+  var avEl=document.querySelector('.av-opt.selected');
+  var av=avEl?avEl.textContent:'🦕';
+  if(!name||!age||age<4||age>20){document.getElementById('np-err').textContent='Valid name and age (4-20) required';return;}
+  loading(true,'Creating...');
+  await api('/rest/v1/profiles',{method:'POST',body:JSON.stringify({family_id:state.family.id,name:name,age:age,avatar:av})});
+  loading(false);
+  loadProfiles();
+}
+
+function selectProfile(p){state.profile=p;loadHome();}
+
+async function loadHome(){
+  var p=state.profile;
+  document.getElementById('h-av').textContent=p.avatar||'🦕';
+  document.getElementById('h-name').textContent=p.name;
+  var prog=await api('/rest/v1/profile_progress?profile_id=eq.'+p.id);
+  var tot=prog.reduce(function(a,b){return a+(b.correct||0);},0);
+  document.getElementById('h-stars').textContent='⭐ '+tot+' stars';
+  var msgs=["Let's learn English!","Ready to practise?","Great to see you!","Brilliant!"];
+  document.getElementById('h-bubble').textContent=msgs[Math.floor(Math.random()*msgs.length)];
+  var grid=document.getElementById('topics-grid');
+  grid.innerHTML='';
+  TOPICS.filter(function(t){return t.minAge<=p.age;}).forEach(function(t){
+    var tp=prog.find(function(x){return x.topic===t.id;});
+    var lv=tp?tp.level:1;
+    var st=tp?tp.correct:0;
+    var row=document.createElement('div');
+    row.className='topic-row';
+    var sh=[1,2,3].map(function(i){return '<span class="'+(i<=Math.min(st,3)?'':'star-off')+'">⭐</span>';}).join('');
+    row.innerHTML='<span class="t-icon">'+t.emoji+'</span><div class="t-info"><div class="t-name">'+t.label+'</div><div class="t-level">Level '+lv+'</div></div><div class="t-stars">'+sh+'</div>';
+    (function(topic){row.onclick=function(){selectTopic(topic);};})(t);
+    grid.appendChild(row);
+  });
+  show('s-home');
+}
+
+async function selectTopic(t){
+  state.topic=t;
+  document.getElementById('pick-title').textContent=t.emoji+' '+t.label;
+  loading(true,'Loading...');
+  var avail=await api('/rest/v1/exercises?topic=eq.'+t.id+'&select=exercise_type');
+  var availTypes=[];
+  if(Array.isArray(avail))avail.forEach(function(r){if(availTypes.indexOf(r.exercise_type)===-1)availTypes.push(r.exercise_type);});
+  loading(false);
+  var grid=document.getElementById('pick-grid');
+  grid.innerHTML='';
+  EX_TYPES.forEach(function(ex){
+    var btn=document.createElement('div');
+    var has=availTypes.indexOf(ex.id)!==-1;
+    btn.className='pick-btn'+(has?'':' unavailable');
+    btn.innerHTML='<span class="pick-icon">'+ex.icon+'</span><div><div class="pick-name">'+ex.label+'</div><div class="pick-desc">'+(has?ex.desc:'Coming soon')+'</div></div>';
+    if(has)(function(id){btn.onclick=function(){startExercise(id);};})(ex.id);
+    grid.appendChild(btn);
+  });
+  show('s-pick');
+}
+
+async function startExercise(exType){
+  state.exType=exType;state.qi=0;state.score=0;state.answered=false;state.storyText='';
+  var prog=await api('/rest/v1/profile_progress?profile_id=eq.'+state.profile.id+'&topic=eq.'+state.topic.id+'&exercise_type=eq.'+exType);
+  state.level=(prog[0]?prog[0].level:1);
+  loading(true,'Loading exercise...');
+  var res=await fetch(FNURL,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({topic:state.topic.id,exercise_type:exType,level:state.level})});
+  var raw=await res.json();
+  loading(false);
+  if(!raw||raw.error||!raw.questions){alert('No exercise available yet for this activity.');return;}
+  state.questions=raw.questions;
+  if(raw.story)state.storyText=raw.story;
+  document.getElementById('ex-lv').textContent='Lv '+state.level;
+  document.getElementById('ex-prog').style.width='0%';
+  show('s-ex');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  var q=state.questions[state.qi];
+  var total=state.questions.length;
+  document.getElementById('ex-prog').style.width=Math.round((state.qi/total)*100)+'%';
+  document.getElementById('q-num').textContent=(state.qi+1)+' / '+total;
+  state.answered=false;
+  var msgs={vocabulary:'What is the correct answer?',fill_blank:'Complete the sentence!',word_order:'Put the words in order!',story:'Read and answer!',listening:'Choose the right answer!'};
+  document.getElementById('ex-bubble').textContent=msgs[state.exType]||'Answer!';
+  document.getElementById('ex-dino').textContent='🦕';
+  var content=document.getElementById('ex-content');
+  content.innerHTML='';
+  if(state.exType==='story'&&state.qi===0&&state.storyText){
+    var sp=document.createElement('div');sp.className='card';
+    sp.innerHTML='<div class="card-label">📖 Read the story</div><div class="story-text">'+state.storyText+'</div>';
+    content.appendChild(sp);
+  }
+  if(q.type==='vocabulary'||q.type==='listening'){
+    var c=document.createElement('div');c.className='card';
+    c.innerHTML=(q.emoji?'<span class="card-emoji">'+q.emoji+'</span>':'')+'<div class="card-label">'+(q.question||q.description||'Choose')+'</div>'+(q.hint?'<div style="font-size:13px;color:#a8e6cf;margin-top:4px">'+q.hint+'</div>':'');
+    content.appendChild(c);renderOpts(q,content);
+  }else if(q.type==='fill_blank'){
+    var parts=q.sentence.split('___');
+    var c=document.createElement('div');c.className='card';
+    c.innerHTML=(q.emoji?'<span class="card-emoji">'+q.emoji+'</span>':'')+'<div class="card-label">Complete the sentence</div><div class="card-text">'+parts[0]+'<span style="color:#f9c74f">___</span>'+(parts[1]||'')+'</div>';
+    content.appendChild(c);renderOpts(q,content);
+  }else if(q.type==='word_order'){
+    var c=document.createElement('div');c.className='card';
+    c.innerHTML=(q.emoji?'<span class="card-emoji">'+q.emoji+'</span>':'')+'<div class="card-label">Build the sentence</div>';
+    content.appendChild(c);
+    state.wordSlots=[];state.wordBank=q.words.slice();
+    var sl=document.createElement('div');sl.className='answer-slots';sl.id='wo-slots';content.appendChild(sl);
+    var bk=document.createElement('div');bk.className='word-chips';bk.id='wo-bank';content.appendChild(bk);
+    renderWO();
+    var cb=document.createElement('button');cb.className='check-btn';cb.textContent='Check ✓';
+    (function(qq){cb.onclick=function(){handleWO(qq);};})(q);
+    content.appendChild(cb);
+  }else if(q.type==='story'){
+    var c=document.createElement('div');c.className='card';
+    c.innerHTML='<div class="card-label">Question</div><div class="card-text" style="font-size:18px">'+q.question+'</div>';
+    content.appendChild(c);renderOpts(q,content);
+  }
+}
+
+function renderOpts(q,content){
+  var opts=document.createElement('div');opts.className='opts';
+  (q.options||[]).forEach(function(opt){
+    var b=document.createElement('button');b.className='opt';b.textContent=opt;
+    (function(o){b.onclick=function(){handleMC(o,q);};})(opt);
+    opts.appendChild(b);
+  });
+  content.appendChild(opts);
+}
+
+function renderWO(){
+  var s=document.getElementById('wo-slots');var b=document.getElementById('wo-bank');
+  if(!s||!b)return;s.innerHTML='';b.innerHTML='';
+  state.wordSlots.forEach(function(w,i){
+    var c=document.createElement('div');c.className='slot-word';c.textContent=w;
+    (function(i){c.onclick=function(){state.wordBank.push(state.wordSlots.splice(i,1)[0]);renderWO();};})(i);
+    s.appendChild(c);
+  });
+  state.wordBank.forEach(function(w,i){
+    var c=document.createElement('div');c.className='chip-word';c.textContent=w;
+    (function(i){c.onclick=function(){state.wordSlots.push(state.wordBank.splice(i,1)[0]);renderWO();};})(i);
+    b.appendChild(c);
+  });
+}
+
+function handleWO(q){
+  if(state.answered)return;
+  var ans=state.wordSlots.join(' ').toLowerCase().trim();
+  state.answered=true;
+  if(ans===q.correct.toLowerCase().trim()){state.score++;document.getElementById('ex-bubble').textContent='Correct! Well done!';document.getElementById('ex-dino').textContent='🦖';}
+  else{document.getElementById('ex-bubble').textContent='The answer was: '+q.correct;document.getElementById('ex-dino').textContent='😔';}
+  setTimeout(nextQ,1500);
+}
+
+function handleMC(opt,q){
+  if(state.answered)return;state.answered=true;
+  var ok=opt===q.correct;
+  if(ok){state.score++;document.getElementById('ex-bubble').textContent='Correct! Brilliant!';document.getElementById('ex-dino').textContent='🦖';}
+  else{document.getElementById('ex-bubble').textContent='The answer was: '+q.correct;document.getElementById('ex-dino').textContent='😔';}
+  document.querySelectorAll('.opt').forEach(function(b){
+    b.disabled=true;
+    if(b.textContent===q.correct)b.classList.add('correct');
+    else if(b.textContent===opt&&!ok)b.classList.add('wrong');
+    else b.classList.add('dim');
+  });
+  setTimeout(nextQ,1500);
+}
+
+function nextQ(){state.qi++;if(state.qi>=state.questions.length){showResult();}else{renderQuestion();}}
+
+function showResult(){
+  var tot=state.questions.length;var pct=state.score/tot;
+  var stars=pct>=0.9?3:pct>=0.6?2:pct>=0.3?1:0;
+  document.getElementById('res-title').textContent=stars===3?'Perfect!':stars===2?'Well Done!':stars===1?'Good Try!':'Keep Practising!';
+  document.getElementById('res-dino').textContent=stars===3?'🦖':stars>=2?'🦕':'😔';
+  document.getElementById('res-score').textContent=state.score+' / '+tot+' correct';
+  document.getElementById('res-stars').innerHTML=[1,2,3].map(function(i){return '<span class="'+(i<=stars?'':'star-off')+'">⭐</span>';}).join('');
+  var nl=pct>=0.9?Math.min(state.level+1,10):pct<0.4&&state.level>1?state.level-1:state.level;
+  document.getElementById('res-msg').textContent=nl>state.level?'🎉 Level up! Now Level '+nl:nl<state.level?'Level '+nl+' - more practice!':'Level '+state.level+' - keep it up!';
+  saveProgress(nl,stars);show('s-result');
+}
+
+async function saveProgress(nl,stars){
+  var p=state.profile;
+  var ex=await api('/rest/v1/profile_progress?profile_id=eq.'+p.id+'&topic=eq.'+state.topic.id+'&exercise_type=eq.'+state.exType);
+  var d={profile_id:p.id,topic:state.topic.id,exercise_type:state.exType,level:nl,correct:stars,total:state.questions.length,last_played:new Date().toISOString()};
+  if(ex.length>0){await api('/rest/v1/profile_progress?profile_id=eq.'+p.id+'&topic=eq.'+state.topic.id+'&exercise_type=eq.'+state.exType,{method:'PATCH',body:JSON.stringify(d)});}
+  else{await api('/rest/v1/profile_progress',{method:'POST',body:JSON.stringify(d)});}
+  await api('/rest/v1/sessions',{method:'POST',body:JSON.stringify({profile_id:p.id,topic:state.topic.id,exercise_type:state.exType,level:state.level,score:state.score,total:state.questions.length})});
+}
+
+function replayExercise(){startExercise(state.exType);}
+
+(function(){
+  var f=localStorage.getItem('de_fam');
+  if(f)try{state.family=JSON.parse(f);loadProfiles();}catch(e){localStorage.removeItem('de_fam');}
+})();
+</script>
+</body>
+</html>
